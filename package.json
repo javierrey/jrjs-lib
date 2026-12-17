@@ -1,0 +1,50 @@
+{
+  "name": "jrjs-lib",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "description": "jrjs-lib library modules",
+  "author": "JR <javier.rey.eu@gmail.com> (https://javierrey.github.io)",
+  "workspaces": ["packages/*"],
+  "main": "",
+  "scripts": {
+    "node:args": "node",
+    "git:clean": "git -c core.longPaths=true clean",
+    "status": "echo CLEAN: && pnpm git:clean -nfdX -e !.* -e !**/_ignore/ -e !**/_ignore/** && echo NEW: && git ls-files -o --exclude-standard",
+    "clean": "pnpm git:clean -fdX -e !.* -e !**/_ignore/ -e !**/_ignore/**",
+    "clean:install": "pnpm clean && pnpm i",
+    "format:main": "npx eslint packages/main",
+    "sync-source:main": "node packages/lib/drive/sync-source.js --method=symlink --src=packages --tgt=packages/main --view=1",
+    "test:main": "pnpm -w packages/main run test",
+    "start:dev:main": "pnpm sync-source:main && pnpm node:args packages/main/drive/index.js \"{}\"",
+    "format:lib": "npx eslint packages/lib",
+    "test:lib": "pnpm -w packages/lib run test",
+    "format:utils": "npx eslint packages/utils",
+    "test:utils": "pnpm -w packages/utils run test",
+    "format": "pnpm format:lib && pnpm format:utils && pnpm format:main",
+    "sync-source": "pnpm sync-source:main",
+    "test": "pnpm test:lib && pnpm test:utils && pnpm test:main",
+    "stop:dev": "pnpm node:args packages/main/drive/stop.js",
+    "start:dev": "pnpm stop:dev && pnpm start:dev:main"
+  },
+  "devDependencies": {
+    "jrjs-lib": "link:."
+  },
+  "_ignore": {
+    "jrjs-lib@github": "github:javierrey/jrjs-lib",
+    "jrjs-lib@http": "https://github.com/javierrey/jrjs-lib",
+    "jrjs-lib@local": "file:../jrjs-lib",
+    "jrjs-lib@repo": "link:.",
+    "jrjs-lib@main": "link:../..",
+    "local_modules": {
+      "dependencies": {},
+      "devDependencies": {
+        "@types/node": "./local_modules/dev_modules/@types/node",
+        "electron": "./local_modules/dev_modules/electron_modules/electron",
+        "minify": "./local_modules/dev_modules/min_modules/minify",
+        "minify-xml": "./local_modules/dev_modules/min_modules/minify_xml"
+      }
+    }
+  }
+}

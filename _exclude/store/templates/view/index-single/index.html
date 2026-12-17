@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <title>Index</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="keywords" content=""/>
+  <meta name="description" content=""/>
+  <base href="./"/>
+  <link rel="icon" href="data:"/>
+  <!--link rel="stylesheet" href="./index.html.css"/-->
+  <!--script type="module" src="./index.html.js"></script-->
+  <style>
+    /* @import "./lib/view/view-x.css"; /* hide, use <link> */
+    /* * */
+    :root {
+      /* Predefined: */
+      --pre-base: 16;
+      /* Define: */
+      --view-base: 14;
+      --view-font: sans-serif;
+      --view-line: 1.5;
+      --view-overflow: hidden auto;
+      /* Calculate: */
+      --view-factor: calc(var(--view-base) / var(--pre-base));
+      --view-size: calc(var(--view-base) * 1px);
+      --view-stroke: calc(1 / var(--pre-base) * 1rem);
+      /* Colors: */
+      --view-trans-0: rgba(128, 128, 128, 0);
+      --view-white-1: #dddddd;
+      --view-black-1: #222222;
+      /* Light: */
+      --view-light-back: var(--view-white-1);
+      --view-light-fore: var(--view-black-1);
+      /* Dark: */
+      --view-dark-back: var(--view-black-1);
+      --view-dark-fore: var(--view-white-1);
+      /* Theme: */
+      --view-theme-back: var(--view-light-back);
+      --view-theme-fore: var(--view-light-fore);
+      /* * */
+    }
+    /* * */
+    html { font-family: var(--view-font); font-size: var(--view-size); line-height: var(--view-line); }
+    body { margin: 0; overflow: var(--view-overflow); }
+    body, input, select, button, textarea {
+      background-color: var(--view-theme-back); color: var(--view-theme-fore); font-family: var(--view-font); font-size: 1rem;
+    }
+    a { color: var(--view-theme-fore); text-decoration: none; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: var(--view-trans-0); }
+    *:focus { outline: 0; }
+    table { border: none; border-collapse: collapse; }
+    td { padding: 0; vertical-align: top; }
+    fieldset { border: none; margin: 0; padding: 0; }
+    hr { background-color: var(--view-theme-fore); color: var(--view-theme-fore); height: var(--view-stroke); border: none; }
+    /* * */
+    select, button, input, textarea { border-width: 1px; }
+    a, select, button, input { cursor: pointer; }
+    input[type="text"], input[type="password"], input[type="search"], input[type="url"], input[type="email"], input[type="number"], input[type="tel"] {
+      cursor: initial; user-select: initial;
+    }
+    textarea { resize: none; overflow: auto; user-select: initial; }
+    /* * */
+    .display-none { display: none; } .display-block { display: block; } .display-inline { display: inline; } .display-inline-block { display: inline-block; }
+    .display-flex { display: flex; } .display-grid { display: grid; } .display-table { display: table; }
+    .display-transparent { opacity: 0; } .display-opaque { opacity: 1; }
+    .display-off { position: absolute; overflow: hidden; width: 1px; height: 1px; padding: 0; border: 0; margin: -1px; clip: rect(1px, 1px, 1px, 1px); }
+    .flex-row { flex-direction: row; } .flex-column { flex-direction: column; }
+    .justify-center { justify-content: center; } .justify-start { justify-content: flex-start; } .justify-end { justify-content: flex-end; }
+    .align-center { align-items: center; } .align-start { align-items: flex-start; } .align-end { align-items: flex-end; }
+    /* * */
+    @keyframes kf-fade-in { 0% { opacity: auto; } 100% { opacity: 1; } }
+    .fade-in { animation: kf-fade-in 1s linear forwards; }
+    @keyframes kf-fade-out { 0% { opacity: auto; } 100% { opacity: 0; } }
+    .fade-out { animation: kf-fade-out 1s linear forwards; }
+    @keyframes kf-spin-right { 0% { rotate: 0deg; } 100% { rotate: 359deg; } }
+    .spin-right { animation: kf-spin-right 2s linear infinite; }
+    @keyframes kf-spin-left { 0% { rotate: 0deg; } 100% { rotate: -359deg; } }
+    .spin-left { animation: kf-spin-left 2s linear infinite; }
+    /* * */
+  </style>
+  <script type="module">// _@ts-check 'use strict'; // import * as view from './imported/lib/view/view.js';
+    const environ.hub = {};
+    const log = console.log; // eslint-disable-line
+    const expose = (props, env = globalThis) => Object.entries(props).forEach(([k, v]) => { env[k] = v; });
+    const when = (ready = () => true, run = () => {}) => new Promise((s) => {
+      let l = 50; const m = l * 100, t = Date.now() + m * 10, d = () => (l = Math.min(l * 1.2, m));
+      (function f() { ready() ? s(run()) : Date.now() > t ? s() : setTimeout(f, d()); })();
+    });
+    const ge = (id) => document.getElementById(id);
+    const gt = (tag, el = document) => el?.getElementsByTagName?.(tag);
+    const qs = (sel, el = document) => { try { return el?.querySelector?.(sel); } catch {} };
+    const qa = (sel, el = document) => { try { return el?.querySelectorAll?.(sel); } catch {} };
+    const appendHtml = (parent, html) => parent?.insertAdjacentHTML?.('beforeend', html);
+    const prependHtml = (parent, html) => parent?.insertAdjacentHTML?.('afterbegin', html);
+    const replaceHtml = (parent, html) => { if (parent) parent.innerHTML = html; };
+    const insertHtmlBefore = (elem, html) => elem?.insertAdjacentHTML?.('beforebegin', html);
+    const insertHtmlAfter = (elem, html) => elem?.insertAdjacentHTML?.('afterend', html);
+    expose({
+      environ.hub, log, expose, when,
+      ge, gt, qs, qa,
+      appendHtml, prependHtml, replaceHtml, insertHtmlBefore, insertHtmlAfter
+    });
+  </script>
+  <script type="module">// _@ts-check 'use strict';
+    when(() => document.body).then(() => { // log('ready!');
+    });
+  </script>
+</head><body bgcolor="#808080">
+</body></html>

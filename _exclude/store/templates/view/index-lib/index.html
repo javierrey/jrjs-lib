@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <title>Index</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="keywords" content=""/>
+  <meta name="description" content=""/>
+  <base href="./"/>
+  <link rel="icon" href="data:"/>
+  <!--link rel="stylesheet" href="./index.html.css"/-->
+  <!--script type="module" src="./index.html.js"></script-->
+  <link rel="stylesheet" href="./imported/lib/view/view.css"/>
+  <style>
+    /* @import "./imported/lib/view/view.css"; /* hide, use <link> */
+    /* * */
+  </style>
+  <script type="module">// _@ts-check 'use strict';
+    import {
+      environ, log, when,
+      ge, gt, qs, qa,
+      appendHtml, prependHtml, replaceHtml, insertHtmlBefore, insertHtmlAfter,
+    } from './imported/lib/view/view.js';
+    when(() => document.body).then(() => { // log('ready!');
+    });
+  </script>
+</head><body bgcolor="#808080">
+</body></html>
