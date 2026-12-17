@@ -7,6 +7,7 @@ import {
 
 const cloneMethod = environ.args.method === 'copy' ? copyDir : symlinkDir; // symlink, copy
 
+const importsBase = 'jrjs-imports/packages';
 const srcBase = environ.args.src || 'packages';
 const tgtBase = environ.args.tgt || 'packages/main';
 const tgtName = tgtBase.split('/', 2).at(-1) || 'main';
@@ -26,20 +27,24 @@ const generateContext = (ctx, imports = []) => {
 
   /** @type {string[]} */ const errors = [];
   imports.forEach((folder) => {
-    let src = srcBase + `/imports/${ctx}/${folder}`;
+    let src = importsBase + `/imports/${ctx}/${folder}`;
     fileExists(src) && cloneMethod(src, tgtCtx + `/imports/${ctx}/${folder}`);
-    src = srcBase + `/imports/core/${folder}`;
+    src = importsBase + `/imports/core/${folder}`;
     fileExists(src) ? cloneMethod(src, tgtCtx + `/imports/core/${folder}`)
       : errors.push(`${ctx}-imports not found: ${src}`);
   });
   errors.length && log.error(...errors);
 };
 
+/** @param {string} value */
+const hasNoReferences = (value) =>
+  ['null', 'undefined', 'nan', 'false', '0', '!1', 'true', '1', '!0', "''", '""', '[]', '{}']
+    .includes(value.toLowerCase());
+
 /** @param {string} ctxArg */
 const processContextArg = (ctxArg, dfault = '') => {
   let imports = environ.args[ctxArg] ?? dfault; const truthy = toBoo(imports);
-  if (['null', 'undefined', 'NaN', 'false', '0', '!1', 'true', '1', '!0', "''", '""', '[]', '{}'].includes(imports))
-    imports = '';
+  if (hasNoReferences(imports)) imports = '';
   truthy && generateContext(ctxArg, imports.split(',').filter(Boolean));
 };
 
