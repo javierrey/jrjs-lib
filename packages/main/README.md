@@ -2,12 +2,12 @@
 
 A runnable consumer application of the `jrjs-lib` project.
 
-Emulates a `jrjs-template` derived repo implementation, importing the `jrjs-lib` dependency.
+Emulates a `jrjs` template derived repo implementation, importing the `jrjs-lib` dependency.
 
 ## Run
 
 From the repo's top level:
 
-`npm run start`
+`pnpm start:dev`
 
 It will clone shared source code and run `main/drive/index.js`, launching a server, as configured in `main/drive/config.js` by default.
