@@ -4,8 +4,6 @@
     "moduleResolution": "NodeNext",
     "target": "ESNext",
     "lib": ["ESNext", "DOM", "WebWorker"],
-    "types": ["node"],
-    "typeRoots": ["./packages/imports/drive/dev_modules/@types"],
     "paths": { "jrjs-lib/*": ["./*"] },
     "allowJs": true,
     "maxNodeModuleJsDepth": 2,
@@ -17,7 +15,6 @@
     "composite": false,
     "strict": true,
     "incremental": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
