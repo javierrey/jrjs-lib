@@ -38,7 +38,7 @@
   --md-theme-neg-fore: var(--md-light-neg-fore);
 }
 
-@scope (.md-main) {
+@scope (:is([class^="md-"], [class*=" md-"])) {
   :scope { background-color: var(--md-theme-back); color: var(--md-theme-fore); padding: 16px; }
 
   h1, h2, h3, h4, h5, h6 { color: var(--md-theme-hi-fore); }

@@ -1,6 +1,3 @@
-<link rel="stylesheet" href="/imported/lib/view/md.css"/>
-<div class="md-main">
-
 # jrjs-lib library project
 
 The core dependency for all `jrjs` derived projects.
@@ -20,5 +17,3 @@ From the repo's top level:
 `pnpm start:dev`
 
 It will clone shared source code and run `main/drive/index.js`, launching a server, as configured in `main/drive/config.js` by default.
-
-</div>

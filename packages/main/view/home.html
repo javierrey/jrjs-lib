@@ -13,9 +13,9 @@
   <link rel="stylesheet" href="./imported/lib/view/view.css"/>
   <link rel="stylesheet" href="./imported/lib/view/md.css"/>
   <!--link rel="stylesheet" href="./imported/lib/view/view-x.css"/-->
-  <style>
-    /* @import "./imported/lib/view/view.css"; /* hide, use <link> */
+  <style>/* @import "./imported/lib/view/view.css"; /* hide, use <link> */
     body { margin: 16px; }
+    #info pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
   <script type="module">// _@ts-check 'use strict';
     import {
@@ -28,8 +28,9 @@
       && CSSUtils.getCssVariable('--lib-view-md-css')
     ).then(() => {
       CSSUtils.setCssTheme(environ.hub.theme);
-      appendHtml(document.body, `<div id="overview"></div>`);
-      appendHtml(document.body, `<pre>environ: ${jsonStringify(environ, null, 2)}</pre>`);
+      appendHtml(document.body, `<div id="overview" class="md-content"></div>`);
+      appendHtml(document.body, `<div id="info"></div>`);
+      appendHtml(ge('info'), `<pre>environ: ${jsonStringify(environ, null, 2)}</pre>`);
       loadHtml('./content/overview.md', ge('overview'), 'beforeend');
     }).catch(() => {});
   </script>

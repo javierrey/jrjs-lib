@@ -73,10 +73,10 @@ New scripts in the content are also loaded and run, unless `norun` is true.
 */
 export const insertHtml = (html, elem = document.body, position = '', norun = false) => {
   html = ((text) => {
-    const ind = text.search(/<\/head>/i); if (ind < 0) return text;
-    const div = document.createElement('div'), tag = '</head>';
+    const tag = '</head>', ind = text.search(new RegExp(tag, 'i')); if (ind < 0) return text;
+    const div = document.createElement('div');
     div.insertAdjacentHTML('beforeend', text.slice(0, ind));
-    div.replaceChildren(...div.querySelectorAll('script, style, link'));
+    div.replaceChildren(...div.querySelectorAll('script, style, link[rel~="stylesheet" i]'));
     div.insertAdjacentHTML('beforeend', text.slice(ind + tag.length));
     return div.innerHTML;
   })(html ?? '');
@@ -97,11 +97,9 @@ New scripts in the content are also loaded and run, unless `norun` is true.
 */
 export const loadHtml = (url, elem, position, norun) => {
   const cb = ({ url, content, error }) => {
-    url = UrlFun.closeDirUrl(url); content ??= '';
-    content = `\n<!--loadHtml "${url}" "${content.length} C" "${error ?? ''}"-->\n`
-      + UrlFun.rebaseHtml(/[^?#]+\.md([?#]|$)/i.test(url) ? mdToHtml(content) : content, url)
-      + `\n<!--/loadHtml-->\n`;
-    insertHtml(content, elem, position, norun);
+    url = UrlFun.closeDirUrl(url); content ??= error ? `<!-- ${error} -->` : '';
+    if (!error && /[^?#]+\.md([?#]|$)/i.test(url)) content = mdToHtml(content);
+    insertHtml(UrlFun.rebaseHtml(content), elem, position, norun);
   };
   return callFetch(url, { resolver: 'text' }).then(
     (content) => cb({ url, content }),
