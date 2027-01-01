@@ -17,3 +17,7 @@ From the repo's top level:
 `pnpm start:dev`
 
 It will clone shared source code and run `main/drive/index.js`, launching a server, as configured in `main/drive/config.js` by default.
+
+A portable standalone server is also available, with default arguments (port `55555`, publicDir `../view`, servicesDir `./services`):
+
+`pnpm start:server`

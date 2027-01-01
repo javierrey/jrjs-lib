@@ -1,5 +1,6 @@
 // jrjs-lib global.d.ts
 declare var process: any;
+declare var Buffer: any;
 
 declare namespace NodeJS {
   type Process = any;
