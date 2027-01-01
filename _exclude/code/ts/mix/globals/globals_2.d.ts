@@ -55,6 +55,11 @@ declare module 'node:fs' {
     readonly path: string | Uint8Array;
     readonly bytesRead: number;
   }
+
+  export interface WriteStream {
+    readonly path: string | Uint8Array;
+    readonly bytesWritten: number;
+  }
 }
 
 declare module 'node:cluster' {

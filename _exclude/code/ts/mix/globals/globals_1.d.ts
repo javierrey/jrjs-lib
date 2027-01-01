@@ -21,4 +21,5 @@ declare module 'node:cluster' {
 
 declare module 'node:fs' {
   export type ReadStream = any;
+  export type WriteStream = any;
 }
