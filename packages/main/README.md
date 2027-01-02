@@ -1,8 +1,8 @@
 # Package main
 
-A runnable consumer application of the `jrjs-lib` project.
+A runnable consumer application of the `jrjs-core` project.
 
-Emulates a `jrjs` template derived repo implementation, importing the `jrjs-lib` dependency.
+Emulates a `jrjs` template derived repo implementation, importing the `jrjs-core` dependency.
 
 ## Run
 

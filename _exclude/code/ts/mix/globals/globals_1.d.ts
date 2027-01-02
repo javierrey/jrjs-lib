@@ -1,4 +1,4 @@
-// jrjs-lib global.d.ts
+// jrjs-core global.d.ts
 declare var process: any;
 declare var Buffer: any;
 

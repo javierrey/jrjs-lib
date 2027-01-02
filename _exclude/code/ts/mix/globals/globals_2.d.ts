@@ -1,4 +1,4 @@
-// jrjs-lib global.d.ts
+// jrjs-core global.d.ts
 declare namespace NodeJS {
   interface Process {
     id?: number;

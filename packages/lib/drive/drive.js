@@ -166,12 +166,14 @@ export const copyFileStream = (filePath, uploadPath) => {
   return readable.pipe(writable);
 };
 
-/** Create a symbolic link to a directory. */
-export const symlinkDir = (source, target) => {
+
+/** Create a symbolic link to an existing file or folder. */
+export const symlinkRef = (source, target) => {
   source = pathmod.resolve(source); target = pathmod.resolve(target);
+  const stat = fs.statSync(source), flag = stat.isDirectory() ? 'dir' : 'file';
   fs.mkdirSync(pathmod.dirname(target), { recursive: true });
   fs.rmSync(target, { recursive: true, force: true });
-  fs.symlink(source, target, 'dir', (err) => err && log.error('symlink error', err));
+  fs.symlink(source, target, flag, (err) => err && log.error('symlink error', err));
 };
 
 /** Attempt to get a valid distribution or development path. */
