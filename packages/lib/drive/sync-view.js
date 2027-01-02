@@ -9,7 +9,7 @@ import {
 
 const cloneMethod = environ.args.method === 'copy' ? copyDir : symlinkRef; // symlink, copy
 
-const packagesBase = 'packages';
+const packagesBase = 'node_modules/jrjs-core/packages';
 const tgtBase = environ.args.tgt || 'packages/main';
 const customSrc = (environ.args.src || '').split(',').filter(Boolean);
 const tgtName = tgtBase.split('/', 2).at(-1) || 'main';
