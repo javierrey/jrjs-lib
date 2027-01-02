@@ -30,7 +30,7 @@ const generateRefs = (refs = []) => {
   /** @type {string[]} */ const errors = [];
   refs.forEach((ref) => {
     const isImports = ref.startsWith('imports/');
-    const src = isImports ? `${importsBase}/${ref}` : ref, pkg = isImports ? 'imports' : 'custom';
+    const src = isImports ? `${importsBase}/${ref}` : ref, pkg = isImports ? '' : 'custom';
     fileExists(src) ? cloneMethod(src, tgtDest + `/${pkg}/${ref}`) : errors.push(`ref not found: ${src}`);
   });
   errors.length && log.error(...errors);
